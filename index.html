@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- DEMO: remove noindex when site goes live -->
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelton's Lawn Care | Lawn Care &amp; Tree Work &mdash; Lake Wales &amp; Polk County, FL</title>
+<meta name="description" content="Shelton's Lawn Care — mowing, landscaping and tree cutting across Lake Wales, Winter Haven and Polk County, FL. Crew shows up on time, cleans up and hauls the debris off. Rated 4.8 stars from 93 Google reviews. Call or text (863) 292-1329.">
+<meta name="author" content="Shelton's Lawn Care">
+<meta name="theme-color" content="#14432c">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shelton's Lawn Care | Lawn Care &amp; Tree Work — Lake Wales, FL">
+<meta property="og:description" content="Mowing, landscaping and tree cutting across Lake Wales, Winter Haven and Polk County. On time, cleaned up, debris hauled off. 4.8 stars from 93 Google reviews. Call or text (863) 292-1329.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://wilsoninnovations.net/sheltons-lawn-care/">
+<meta property="og:image" content="https://wilsoninnovations.net/sheltons-lawn-care/assets/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shelton's Lawn Care | Lawn Care &amp; Tree Work — Lake Wales, FL">
+<meta name="twitter:description" content="Lawn care, landscaping and tree cutting across Polk County. 4.8 stars, 93 Google reviews. Call or text (863) 292-1329.">
+<meta name="twitter:image" content="https://wilsoninnovations.net/sheltons-lawn-care/assets/og-preview.jpg">
+
+<!-- Fonts: IBM Plex Serif (display) + IBM Plex Sans (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Structured data — mobile service-area crew: locality only, no street address published.
+     openingHoursSpecification deliberately omitted (GBP's "open 24 hours" is an owner-cell artifact). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Shelton's Lawn Care",
+  "description": "Lawn care, landscaping and tree cutting across Lake Wales, Winter Haven and Polk County, Florida. Mowing and yard maintenance, bed and plant installs, mulch and rock, palm trimming, tree cutting and removal, with cleanup and debris haul-off.",
+  "url": "https://wilsoninnovations.net/sheltons-lawn-care/",
+  "image": "https://wilsoninnovations.net/sheltons-lawn-care/assets/og-preview.jpg",
+  "telephone": "+18632921329",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lake Wales",
+    "addressRegion": "FL",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "AdministrativeArea", "name": "Polk County, Florida"},
+    {"@type": "City", "name": "Lake Wales, FL"},
+    {"@type": "City", "name": "Winter Haven, FL"},
+    {"@type": "City", "name": "Babson Park, FL"},
+    {"@type": "City", "name": "Frostproof, FL"},
+    {"@type": "City", "name": "Dundee, FL"},
+    {"@type": "City", "name": "Bartow, FL"}
+  ],
+  "knowsAbout": ["Lawn mowing and maintenance", "Landscaping and plant installation", "Mulch and rock beds", "Palm trimming", "Tree cutting and removal", "Yard debris cleanup and haul-off"],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "93"
+  }
+}
+</script>
+
+<style>
+  /* =====================================================================
+     SHELTON'S LAWN CARE — Tier 1 "Clean Slate".
+     Palette: crisp white paper + a cool green-mist page tone, DEEP HUNTER
+     GREEN bands (the tree-crew half of the business) and a GOLDEN WHEAT
+     accent (dry Florida sun / the wheat-colored rock beds they set).
+     Display: IBM Plex Serif · Body/UI: IBM Plex Sans
+     All motion transform/opacity, gated behind prefers-reduced-motion.
+     ===================================================================== */
+  :root{
+    --ink:#10261a;             /* headings */
+    --body:#3f5148;
+    --muted:#6b7d72;
+    --paper:#ffffff;
+    --mist:#f3f7f3;            /* page */
+    --mist-2:#e6efe7;          /* tint band */
+    --mist-3:#d5e2d7;
+
+    --hunter:#14432c;          /* deep hunter band */
+    --hunter-2:#0b2b1c;        /* footer */
+    --hunter-3:#1d5a3b;
+
+    --grass:#1a6b41;           /* button fill on light (AA text) */
+    --grass-h:#145334;
+    --grass-deep:#0f4a2d;      /* eyebrow / icon ink on light */
+
+    --wheat:#e0b23f;           /* accent on dark */
+    --wheat-glow:#f0cd77;
+    --wheat-deep:#7d5a0d;      /* accent ink on light */
+    --wheat-soft:#fbf2dc;
+
+    --line:rgba(16,38,26,.12);
+    --line-strong:rgba(16,38,26,.22);
+    --shadow:0 24px 50px -26px rgba(11,43,28,.5);
+    --shadow-sm:0 10px 26px -14px rgba(11,43,28,.36);
+    --maxw:1180px;
+    --radius:14px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+  html,body{overflow-x:clip}
+  body{
+    margin:0;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--body);
+    background:var(--mist);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  p{margin:0;overflow-wrap:break-word}
+  ::selection{background:rgba(224,178,63,.32)}
+
+  h1,h2,h3,h4{
+    font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+    line-height:1.09;
+    margin:0;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-.021em;
+    overflow-wrap:break-word;
+    text-wrap:balance;
+  }
+  h2{font-size:clamp(1.9rem,3.4vw,3.2rem);font-weight:600}
+  h3{font-size:1.2rem;line-height:1.24;letter-spacing:-.012em;font-weight:600}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:clamp(20px,5vw,42px);padding-right:clamp(20px,5vw,42px)}
+  section{position:relative;padding-top:clamp(58px,8.4vw,104px);padding-bottom:clamp(58px,8.4vw,104px)}
+
+  /* ---------- eyebrow ---------- */
+  .eyebrow{
+    font-family:"IBM Plex Sans",sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.71rem;
+    font-weight:600;
+    color:var(--grass-deep);
+    margin:0 0 13px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--wheat);border-radius:1px;flex:none}
+  .sec-head.center .eyebrow{justify-content:center}
+  .eyebrow.light{color:var(--wheat-glow)}
+  .eyebrow.light::before{background:var(--wheat)}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.6em;
+    font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:1rem;
+    padding:15px 25px;border-radius:10px;
+    text-decoration:none;cursor:pointer;border:0;
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+    line-height:1.1;min-width:0;position:relative;overflow:hidden;
+  }
+  .btn svg{width:19px;height:19px;flex:none;transition:transform .18s var(--ease)}
+  .btn-primary{background:var(--grass);color:#fff;box-shadow:0 14px 28px -14px rgba(20,83,52,.95)}
+  .btn-primary:hover{background:var(--grass-h);transform:translateY(-2px)}
+  .btn-primary::after{
+    content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+    transform:skewX(-18deg);transition:left .6s var(--ease);
+  }
+  .btn-primary:hover::after{left:140%}
+  .btn-wheat{background:var(--wheat);color:#2a1e00;box-shadow:0 14px 28px -14px rgba(224,178,63,.9)}
+  .btn-wheat:hover{background:var(--wheat-glow);transform:translateY(-2px)}
+  .btn-wheat:hover svg{transform:translateX(2px)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+  .btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px);border-color:#fff}
+  .btn-ghost:hover svg{transform:translateX(2px)}
+  .btn .sub{display:block;font-size:.73rem;font-weight:500;letter-spacing:.02em;opacity:.93;line-height:1;margin-top:4px}
+  .btn.stack .txt{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  .btn-lg{font-size:1.06rem;padding:17px 29px}
+
+  :focus-visible{outline:3px solid var(--wheat);outline-offset:3px;border-radius:6px}
+
+  .skip{
+    position:absolute;left:-999px;top:0;background:var(--hunter);color:#fff;
+    padding:12px 18px;z-index:300;border-radius:0 0 10px 0;font-weight:600;text-decoration:none;
+  }
+  .skip:focus{left:0}
+
+  /* ---------- Header (mobile standard: call CTA flush right, icon-only <=600) ---------- */
+  header.site{
+    position:sticky;top:0;z-index:100;
+    background:rgba(243,247,243,.93);
+    -webkit-backdrop-filter:saturate(150%) blur(10px);
+    backdrop-filter:saturate(150%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+  .brand .mark{
+    width:44px;height:44px;flex:none;border-radius:11px;
+    background:linear-gradient(150deg,var(--hunter-3),var(--hunter-2));
+    display:grid;place-items:center;color:var(--wheat);
+    box-shadow:0 6px 16px -8px rgba(11,43,28,.85);
+  }
+  .brand .mark svg{width:25px;height:25px}
+  .brand .bt{min-width:0}
+  .brand b{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.28rem;color:var(--ink);letter-spacing:-.014em;line-height:1.04;display:block}
+  .brand span.tag{display:block;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px;white-space:nowrap}
+  .nav-right{display:flex;align-items:center;gap:24px;margin-left:auto;min-width:0}
+  .nav-links{display:flex;align-items:center;gap:23px}
+  .nav-links a.link{text-decoration:none;font-weight:500;color:var(--body);font-size:.95rem;white-space:nowrap}
+  .nav-links a.link:hover{color:var(--grass-deep)}
+  .call-btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    background:var(--grass);color:#fff;font-weight:600;font-family:"IBM Plex Sans",sans-serif;
+    padding:10px 16px;border-radius:10px;font-size:.95rem;white-space:nowrap;flex:none;
+    transition:background .18s var(--ease),transform .18s var(--ease);line-height:1.05;
+    box-shadow:0 10px 22px -14px rgba(20,83,52,.95);
+  }
+  .call-btn:hover{background:var(--grass-h);transform:translateY(-1px)}
+  .call-btn svg{width:17px;height:17px;flex:none}
+  .call-btn .cn{display:flex;flex-direction:column;line-height:1}
+  .call-btn .cn small{font-size:.62rem;opacity:.94;font-weight:500;letter-spacing:.02em;margin-top:3px}
+  @media(max-width:980px){.nav-links{display:none}}
+  @media(max-width:600px){
+    .brand .mark{width:39px;height:39px;border-radius:10px}
+    .brand .mark svg{width:22px;height:22px}
+    .brand b{font-size:1.1rem;white-space:normal;line-height:1.12;max-width:8.4em}
+    .brand span.tag{display:none}
+    .call-btn .cn{display:none}
+    .call-btn{padding:11px 14px;gap:0}
+    .call-btn svg{width:20px;height:20px}
+  }
+  @media(max-width:360px){.brand b{font-size:1rem}.brand{gap:9px}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;display:flex;align-items:center;color:#fff;overflow:hidden;
+    min-height:clamp(560px,86vh,800px);padding-top:0;padding-bottom:0;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:52% 62%}
+  .js .hero-bg img{animation:kb 26s ease-out both}
+  @keyframes kb{from{transform:scale(1.075)}to{transform:scale(1)}}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(100deg, rgba(8,30,19,.94) 0%, rgba(10,35,22,.84) 46%, rgba(14,45,28,.2) 100%),
+      linear-gradient(0deg, rgba(7,26,17,.62), rgba(7,26,17,0) 52%);
+  }
+  .hero .wrap{padding-top:40px;padding-bottom:54px;position:relative;z-index:2}
+  .hero-inner{max-width:720px}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    background:rgba(224,178,63,.14);border:1px solid rgba(224,178,63,.5);
+    color:var(--wheat-glow);font-weight:600;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+    padding:7px 14px;border-radius:999px;font-family:"IBM Plex Sans",sans-serif;
+  }
+  .badge svg{width:15px;height:15px}
+  .hero h1{
+    color:#fff;font-weight:600;
+    font-size:clamp(2.4rem,5.1vw,3.9rem);
+    letter-spacing:-.026em;margin:16px 0 0;line-height:1.07;max-width:19ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--wheat-glow)}
+  .hero .sub{font-size:clamp(1.02rem,2vw,1.17rem);margin-top:15px;max-width:56ch;color:rgba(255,255,255,.9);line-height:1.55}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:24px}
+  .trust-chip{
+    display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:22px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);
+    -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+    border-radius:12px;padding:13px 20px;font-size:.93rem;color:rgba(255,255,255,.92);
+    box-shadow:0 18px 40px -26px rgba(0,0,0,.9);
+  }
+  .trust-chip .g{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .trust-chip .stars{color:var(--wheat-glow);letter-spacing:1px}
+  .trust-chip b{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.06rem;color:#fff}
+  .trust-chip .div{width:1px;height:20px;background:rgba(255,255,255,.26)}
+  .pulse{width:10px;height:10px;flex:none;border-radius:50%;background:var(--wheat);box-shadow:0 0 0 0 rgba(224,178,63,.6)}
+  .js .pulse{animation:pulse 2.6s ease-out infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,178,63,.55)}
+    70%{box-shadow:0 0 0 11px rgba(224,178,63,0)}
+    100%{box-shadow:0 0 0 0 rgba(224,178,63,0)}
+  }
+  @media(max-width:600px){
+    .trust-chip{gap:8px 14px;padding:12px 16px;font-size:.87rem}
+    .trust-chip .div{display:none}
+    .badge{font-size:.6rem;letter-spacing:.11em;padding:7px 12px;gap:7px}
+    .badge svg{width:13px;height:13px}
+    .hero .wrap{padding-top:32px;padding-bottom:42px}
+  }
+
+  /* ---------- Trust bar ---------- */
+  .trust{background:var(--hunter);color:#fff;padding:0}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:26px;padding-bottom:26px}
+  .trust-item{display:flex;align-items:center;gap:13px;padding:6px 10px;min-width:0}
+  .trust-item svg{width:26px;height:26px;flex:none;color:var(--wheat)}
+  .trust-item b{display:block;font-size:1rem;font-weight:600;line-height:1.16;font-family:"IBM Plex Sans",sans-serif;color:#fff}
+  .trust-item small{display:block;color:rgba(255,255,255,.64);font-size:.79rem;line-height:1.35}
+  .trust-item .stars{color:var(--wheat-glow);font-size:.95rem;letter-spacing:1px}
+  @media(max-width:820px){.trust .wrap{grid-template-columns:repeat(2,1fr);gap:16px}}
+  @media(max-width:420px){.trust .wrap{grid-template-columns:1fr}}
+
+  /* ---------- Section heads ---------- */
+  .sec-head{max-width:740px;margin-bottom:46px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head p{color:var(--muted);margin-top:16px;font-size:1.05rem}
+
+  /* ---------- Services (photo-led cards) ---------- */
+  .services{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid{display:grid;gap:22px}
+  .services .grid{grid-template-columns:repeat(3,1fr)}
+  .scard{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow-sm);min-width:0;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);
+  }
+  .scard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+  .scard .pic{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--mist-2)}
+  .scard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .scard:hover .pic img{transform:scale(1.055)}
+  .scard .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,43,28,.28),transparent 46%)}
+  .scard .bd{padding:24px 24px 27px;display:flex;flex-direction:column;flex:1}
+  .scard h3{margin-bottom:9px}
+  .scard p{color:var(--muted);font-size:.97rem}
+  .scard ul{list-style:none;margin:15px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  .scard ul li{font-size:.76rem;font-weight:600;color:var(--grass-deep);background:var(--mist-2);border:1px solid rgba(26,107,65,.16);border-radius:999px;padding:4px 11px}
+  .scard.hot ul li{color:var(--wheat-deep);background:var(--wheat-soft);border-color:rgba(125,90,13,.22)}
+  @media(max-width:940px){.services .grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.services .grid{grid-template-columns:1fr}}
+
+  /* ---------- How it goes ---------- */
+  .howto{background:var(--mist-2)}
+  .howto-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:clamp(32px,6vw,64px);align-items:center}
+  .howto-grid>*{min-width:0}
+  .framed{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3}
+  .framed.tall{aspect-ratio:4/5}
+  .framed img{width:100%;height:100%;object-fit:cover}
+  .framed .cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:46px 22px 18px;color:#fff;font-family:"IBM Plex Sans",sans-serif;font-weight:600;font-size:.92rem;line-height:1.4;
+    background:linear-gradient(0deg,rgba(8,30,19,.9),transparent);
+  }
+  .framed .rmark{
+    position:absolute;top:14px;left:14px;z-index:2;font-family:"IBM Plex Sans",sans-serif;font-weight:600;
+    font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;color:#2a1e00;
+    background:var(--wheat);padding:6px 12px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(11,43,28,.9);
+  }
+  .steps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:2px}
+  .steps li{display:flex;gap:16px;padding:20px 0;border-top:1px solid rgba(16,38,26,.15);min-width:0}
+  .steps li:first-child{border-top:0}
+  .steps .n{
+    width:46px;height:46px;flex:none;border-radius:11px;
+    background:linear-gradient(150deg,var(--hunter-3),var(--hunter-2));color:var(--wheat);
+    display:grid;place-items:center;font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.2rem;
+    box-shadow:0 8px 18px -10px rgba(11,43,28,.95);
+  }
+  .steps h3{font-size:1.12rem;margin-bottom:5px}
+  .steps p{color:var(--muted);font-size:.96rem}
+  @media(max-width:880px){.howto-grid{grid-template-columns:1fr}.howto-media{order:-1;max-width:520px}}
+
+  /* ---------- Tree feature ---------- */
+  .kit{background:var(--paper);border-top:1px solid var(--line)}
+  .kit-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,6vw,64px);align-items:center}
+  .kit-grid>*{min-width:0}
+  .kit-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:13px}
+  .kit-list li{display:flex;gap:12px;align-items:flex-start;font-size:1rem;color:var(--body)}
+  .kit-list svg{width:22px;height:22px;flex:none;color:var(--grass);margin-top:3px}
+  @media(max-width:880px){.kit-grid{grid-template-columns:1fr}.kit-media{max-width:440px}}
+
+  /* ---------- Pull-quote divider ---------- */
+  .divider{
+    position:relative;color:#fff;overflow:hidden;text-align:center;
+    padding-top:clamp(60px,9vw,104px);padding-bottom:clamp(60px,9vw,104px);
+    background:
+      radial-gradient(120% 150% at 12% 0%, rgba(224,178,63,.16), rgba(224,178,63,0) 58%),
+      radial-gradient(110% 140% at 96% 100%, rgba(29,90,59,.85), rgba(29,90,59,0) 60%),
+      linear-gradient(160deg,#14432c 0%,#0b2b1c 100%);
+  }
+  .divider::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:repeating-linear-gradient(122deg,rgba(255,255,255,.035) 0 2px,rgba(255,255,255,0) 2px 9px);
+  }
+  .divider .wrap{position:relative;z-index:1}
+  .divider .kicker{font-family:"IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.71rem;font-weight:600;color:var(--wheat-glow);margin-bottom:18px}
+  .divider blockquote{
+    font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;color:#fff;margin:0 auto;
+    font-size:clamp(1.55rem,3.9vw,2.65rem);line-height:1.2;letter-spacing:-.02em;max-width:24ch;
+  }
+  .divider blockquote b{color:var(--wheat-glow);font-weight:600}
+  .divider .who{display:block;margin-top:22px;color:rgba(255,255,255,.76);font-size:.95rem;letter-spacing:.02em;font-family:"IBM Plex Sans",sans-serif}
+  .divider .who .st{color:var(--wheat-glow);letter-spacing:2px;margin-right:6px}
+
+  /* ---------- Reviews ---------- */
+  .quotes{background:var(--mist-2)}
+  .quotes .grid{grid-template-columns:repeat(2,1fr);align-items:start}
+  .quote{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:14px;min-width:0;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+  }
+  .quote:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .quote .stars{color:var(--wheat-deep);letter-spacing:2px;font-size:1rem}
+  .quote blockquote{margin:0;font-size:.97rem;color:var(--body);line-height:1.6}
+  .quote figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.91rem}
+  .quote .av{
+    width:42px;height:42px;flex:none;border-radius:50%;
+    background:linear-gradient(150deg,var(--hunter-3),var(--hunter-2));color:var(--wheat-glow);
+    display:grid;place-items:center;font-weight:600;font-family:"IBM Plex Serif",Georgia,serif;font-size:1.16rem;
+  }
+  .quote figcaption b{font-weight:600;display:block;line-height:1.2;color:var(--ink)}
+  .quote figcaption span.role{color:var(--muted);font-size:.79rem}
+  .quote.feature{grid-column:1/-1;background:var(--paper);border-color:rgba(26,107,65,.28);box-shadow:var(--shadow)}
+  .quote.feature blockquote{font-size:1.03rem}
+  .quotes-foot{margin-top:34px;text-align:center;color:var(--muted);font-size:.96rem}
+  .quotes-foot .stars{color:var(--wheat-deep);letter-spacing:2px}
+  @media(max-width:680px){.quotes .grid{grid-template-columns:1fr}}
+
+  /* ---------- Service area ---------- */
+  .area{background:var(--paper);border-top:1px solid var(--line)}
+  .area-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,50px);align-items:stretch}
+  .area-grid>*{min-width:0}
+  .addr-card{
+    background:var(--hunter);color:#fff;border-radius:var(--radius);padding:clamp(28px,4vw,40px);
+    box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .addr-card h3{color:#fff;font-size:1.66rem;margin-bottom:8px}
+  .addr-card>p{color:rgba(255,255,255,.82);font-size:.98rem}
+  .pin{display:flex;gap:14px;align-items:flex-start;margin-top:22px;margin-bottom:24px}
+  .pin svg{width:25px;height:25px;flex:none;color:var(--wheat);margin-top:2px}
+  .pin address{font-style:normal;line-height:1.55}
+  .pin address a{color:var(--wheat-glow);text-decoration:none;font-weight:600}
+  .pin address a:hover{text-decoration:underline}
+  .areas-served{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .areas-served span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;font-size:.82rem;color:rgba(255,255,255,.88);font-weight:500}
+  .info-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(26px,4vw,38px);box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+  .avail-banner{
+    display:flex;align-items:center;gap:12px;
+    background:var(--wheat-soft);border:1px solid rgba(125,90,13,.24);color:var(--ink);
+    border-radius:11px;padding:15px 18px;
+  }
+  .avail-banner svg{width:26px;height:26px;flex:none;color:var(--wheat-deep)}
+  .avail-banner b{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.18rem;line-height:1.14;display:block;letter-spacing:-.014em}
+  .avail-banner small{color:var(--muted);font-size:.82rem}
+  .info-list{list-style:none;margin:20px 0 0;padding:0}
+  .info-list li{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);font-size:.96rem}
+  .info-list li:first-child{border-top:0}
+  .info-list svg{width:22px;height:22px;flex:none;color:var(--grass);margin-top:2px}
+  .info-list b{font-family:"IBM Plex Sans",sans-serif;font-weight:600;display:block;font-size:.98rem;line-height:1.3;color:var(--ink)}
+  .info-list a{color:var(--grass-deep);font-weight:600;text-decoration:none}
+  .info-list a:hover{text-decoration:underline}
+  .info-list span{color:var(--muted);font-size:.89rem}
+  .info-card .btn{margin-top:24px;justify-content:center}
+  @media(max-width:880px){.area-grid{grid-template-columns:1fr}}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{position:relative;color:#fff;text-align:center;overflow:hidden}
+  .cta-band .bg{position:absolute;inset:0;z-index:-2}
+  .cta-band .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+  .cta-band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,30,19,.74),rgba(11,43,28,.86))}
+  .cta-band h2{color:#fff;font-size:clamp(2rem,4.6vw,3.2rem)}
+  .cta-band p{color:rgba(255,255,255,.88);font-size:1.06rem;margin:16px auto 0;max-width:52ch}
+  .cta-phone{
+    display:inline-block;font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;
+    font-size:clamp(2rem,5.6vw,3.3rem);margin-top:22px;color:var(--wheat-glow);
+    text-decoration:none;letter-spacing:-.022em;line-height:1.05;
+  }
+  .cta-phone:hover{text-decoration:underline}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}
+  .cta-band .free{margin-top:18px;font-size:.9rem;color:rgba(255,255,255,.72);letter-spacing:.03em}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--hunter-2);color:rgba(255,255,255,.82);padding-top:60px;padding-bottom:50px}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:36px}
+  .foot-grid>*{min-width:0}
+  .foot-brand .brand b{color:#fff}
+  .foot-brand .brand .tag{color:rgba(255,255,255,.5)}
+  .foot-brand p.desc{margin-top:18px;max-width:38ch;font-size:.92rem;color:rgba(255,255,255,.62)}
+  footer.site h4{font-family:"IBM Plex Sans",sans-serif;text-transform:uppercase;letter-spacing:.13em;font-size:.72rem;color:rgba(255,255,255,.55);margin:0 0 14px;font-weight:600}
+  footer.site a{color:rgba(255,255,255,.85);text-decoration:none}
+  footer.site a:hover{color:#fff;text-decoration:underline}
+  .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.93rem}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:42px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.83rem;color:rgba(255,255,255,.55)}
+  .foot-bottom a{color:rgba(255,255,255,.74)}
+  @media(max-width:720px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+  @media(max-width:460px){.foot-grid{grid-template-columns:1fr}}
+
+  /* ---------- Reveal (signature) ---------- */
+  .js .reveal{opacity:0;transform:translateY(26px) scale(.975);filter:blur(7px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none;filter:none}
+  .js .reveal.d1{transition-delay:.1s}
+  .js .reveal.d2{transition-delay:.2s}
+  .js .reveal.d3{transition-delay:.3s}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;filter:none;transition:none}
+    .js .hero-bg img,.js .pulse{animation:none}
+    *{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Shelton's Lawn Care home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c0-4 2.6-7.4 7-8.6-.4 4.9-3 8-7 8.6Z"/><path d="M12 16C8 15.4 5.4 12.3 5 7.4c4.4 1.2 7 4.6 7 8.6Z"/><path d="M4 21h16"/></svg>
+      </span>
+      <span class="bt"><b>Shelton's Lawn Care</b><span class="tag">Lake Wales, FL &middot; Lawn &amp; tree work</span></span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Primary">
+        <a class="link" href="#services">Services</a>
+        <a class="link" href="#how">How It Works</a>
+        <a class="link" href="#trees">Tree Work</a>
+        <a class="link" href="#reviews">Reviews</a>
+        <a class="link" href="#contact">Service Area</a>
+      </nav>
+      <a class="call-btn" href="tel:+18632921329" aria-label="Call Shelton's Lawn Care at (863) 292-1329">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+        <span class="cn">(863) 292-1329<small>Call or text anytime</small></span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero.jpg" alt="">
+    </div>
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Lawn care &amp; tree work &middot; Lake Wales, FL
+        </span>
+        <h1>Lawn care and tree work, <em>done on time.</em></h1>
+        <p class="sub">Brandon and his crew mow, landscape and cut trees across Lake Wales, Winter Haven and Polk County. Tell them what you want done, and the yard gets cleaned up and the debris hauled off before they leave.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg stack" href="tel:+18632921329">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            <span class="txt">Call (863) 292-1329<span class="sub">Ask for a quote on your yard</span></span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="sms:+18632921329">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            Text a photo of the job
+          </a>
+        </div>
+        <div class="trust-chip">
+          <span class="g"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>4.8</b> &middot; 93 Google reviews</span>
+          <span class="div" aria-hidden="true"></span>
+          <span class="g"><span class="pulse" aria-hidden="true"></span> Call or text anytime</span>
+          <span class="div" aria-hidden="true"></span>
+          <span class="g">Mowing &middot; landscaping &middot; tree cutting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST BAR ============ -->
+  <section class="trust" aria-label="Why Polk County calls Shelton's">
+    <div class="wrap">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6 6.6.6-5 4.4 1.5 6.4L12 16.5 6 19.4l1.5-6.4-5-4.4L9 8Z"/></svg>
+        <div><b>4.8 <span class="stars" aria-hidden="true">&#9733;</span> on Google</b><small>Across 93 customer reviews</small></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        <div><b>They Show Up On Time</b><small>&ldquo;Which is big for this area&rdquo;</small></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a3 3 0 0 0-3-3H5a3 3 0 0 0-3 3v2"/><circle cx="9" cy="8" r="3.4"/><path d="M22 20v-2a3 3 0 0 0-2.3-2.9"/><path d="M16.2 4.3a3.4 3.4 0 0 1 0 6.5"/></svg>
+        <div><b>A Real Crew</b><small>A coordinated team, not one guy with a mower</small></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6"/><path d="M5.5 6.5 6.6 19a2 2 0 0 0 2 1.8h6.8a2 2 0 0 0 2-1.8L18.5 6.5"/></svg>
+        <div><b>Cleanup Included</b><small>Debris cleared and hauled off</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What the crew does</p>
+        <h2 id="services-h">Everything from a weekly mow to a tree that has to come down</h2>
+        <p>Shelton's is a lawn crew and a tree-cutting crew in one. That means the same people who keep the grass cut can also thin the oaks, trim the palms and rebuild the beds out front &mdash; one call, one crew, one cleanup.</p>
+      </div>
+      <div class="grid">
+
+        <article class="scard reveal">
+          <div class="pic"><img src="assets/svc-mowing.jpg" alt="Freshly mowed acreage lawn around a Polk County property with a barn and long gravel drive" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Lawn Care &amp; Mowing</h3>
+            <p>Routine mowing, edging, string trimming and blow-down &mdash; small residential yards through open acreage. Keep it on a schedule or call when it gets away from you.</p>
+            <ul><li>Mowing</li><li>Edging</li><li>Trimming</li><li>Acreage</li></ul>
+          </div>
+        </article>
+
+        <article class="scard reveal d1">
+          <div class="pic"><img src="assets/svc-landscape.jpg" alt="New landscaping bed with palms, crotons and white rock installed along the front of a stucco home" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Landscaping &amp; Plantings</h3>
+            <p>Front-yard makeovers, plant and palm installs, and full bed builds. Tell Brandon what you have in mind and the crew executes the plan &mdash; that is exactly how customers describe it.</p>
+            <ul><li>Bed design</li><li>Plant installs</li><li>Palms</li><li>Front yards</li></ul>
+          </div>
+        </article>
+
+        <article class="scard reveal d2">
+          <div class="pic"><img src="assets/svc-beds.jpg" alt="Curved landscape bed of wheat-colored river rock and dark mulch with shrubs and flowers behind a concrete curb border" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Mulch, Rock &amp; Bed Edging</h3>
+            <p>Fresh mulch, decorative rock, clean bed lines and tidy borders around the house, the drive and the walkways. The detail that makes an average yard look maintained.</p>
+            <ul><li>Mulch</li><li>Decorative rock</li><li>Bed lines</li><li>Borders</li></ul>
+          </div>
+        </article>
+
+        <article class="scard hot reveal">
+          <div class="pic"><img src="assets/svc-tree.jpg" alt="Shelton's climber roped into a large live oak with orange rigging lines while cutting limbs above a house" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Tree Cutting &amp; Removal</h3>
+            <p>Climbed and roped takedowns and limb work over houses, drives and fences. Customers call them a team of tree-cutting specialists &mdash; big jobs finished inside a day.</p>
+            <ul><li>Tree removal</li><li>Limbing</li><li>Rigging</li><li>Over-house work</li></ul>
+          </div>
+        </article>
+
+        <article class="scard hot reveal d1">
+          <div class="pic"><img src="assets/svc-palms.jpg" alt="Two tall sabal palms freshly trimmed against a blue sky with the crew and an extension ladder below" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Palm Trimming</h3>
+            <p>Sabal, queen and date palms cleaned up &mdash; fronds, seed pods and boots off, hauled away the same visit. Ladder work done carefully around roofs, screens and pool cages.</p>
+            <ul><li>Frond removal</li><li>Seed pods</li><li>Tall palms</li><li>Roof clearance</li></ul>
+          </div>
+        </article>
+
+        <article class="scard hot reveal d2">
+          <div class="pic"><img src="assets/svc-trim.jpg" alt="Trimmed palm beside a brick home with the ground raked clean and the crew's chainsaw resting on a ladder" loading="lazy" width="1000" height="750"></div>
+          <div class="bd">
+            <h3>Cleanup &amp; Debris Haul-Off</h3>
+            <p>Overgrown lots, storm limbs and trimming piles loaded up and taken away. Reviews say it plainly: the crew cleaned up and removed the debris the same day.</p>
+            <ul><li>Lot cleanup</li><li>Limb removal</li><li>Hauled off</li><li>Same visit</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT GOES ============ -->
+  <section class="howto" id="how" aria-labelledby="how-h">
+    <div class="wrap howto-grid">
+      <div>
+        <div class="sec-head reveal" style="margin-bottom:0">
+          <p class="eyebrow">How it goes</p>
+          <h2 id="how-h">Call, get a price, get it done</h2>
+          <p>No portals, no waiting a week for someone to call you back. You call or text, Brandon looks at the job, and the crew arrives when they said they would.</p>
+        </div>
+        <ol class="steps">
+          <li class="reveal">
+            <span class="n" aria-hidden="true">1</span>
+            <div>
+              <h3>Call or text anytime</h3>
+              <p>Tell Brandon what you want done &mdash; a mowing schedule, a bed rebuild, a tree that is too close to the roof. Photos by text help.</p>
+            </div>
+          </li>
+          <li class="reveal d1">
+            <span class="n" aria-hidden="true">2</span>
+            <div>
+              <h3>He comes out and quotes it</h3>
+              <p>He looks at the property and gives you a price. One Lake Wales customer had Shelton at the address with a quote within the hour of calling.</p>
+            </div>
+          </li>
+          <li class="reveal d2">
+            <span class="n" aria-hidden="true">3</span>
+            <div>
+              <h3>The crew shows up on time</h3>
+              <p>They work as a coordinated team, finish inside the agreed window, then clean up and haul the debris off before they leave.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="howto-media reveal d1">
+        <figure class="framed tall" style="margin:0">
+          <img src="assets/feature.jpg" alt="A newly planted palm set in a fresh curbed bed along a Lake Wales street" loading="lazy" width="1000" height="1250">
+          <span class="rmark">Recent work</span>
+          <figcaption class="cap">New palm set into a fresh bed &mdash; planted, mulched and cleaned up the same day.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TREE FEATURE ============ -->
+  <section class="kit" id="trees" aria-labelledby="trees-h">
+    <div class="wrap kit-grid">
+      <div class="kit-media reveal">
+        <figure class="framed" style="margin:0">
+          <img src="assets/kit-lake.jpg" alt="Lakefront yard under thinned moss-draped oaks with the water view open again and the crew's truck and trailer parked on the grass" loading="lazy" width="1200" height="900">
+          <span class="rmark">Lakefront canopy job</span>
+          <figcaption class="cap">Canopy thinned and the debris hauled off &mdash; the water view is back.</figcaption>
+        </figure>
+      </div>
+      <div class="reveal d1">
+        <p class="eyebrow">More than a mowing service</p>
+        <h2 id="trees-h">The tree crew is the part people do not expect</h2>
+        <p style="margin-top:16px;color:var(--muted);font-size:1.05rem">Plenty of lawn companies will not touch a big oak. Shelton's climbs them. Ropes go up, limbs come down in controlled pieces over the house and the fence, and the yard is raked out before the trailer leaves &mdash; and one lakefront customer got their water view back in a single afternoon.</p>
+        <ul class="kit-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Climbed and rigged removals &mdash; not just what a bucket can reach</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Big jobs finished within hours, inside the agreed time frame</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Lake and water views opened back up by thinning overgrown canopy</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Same crew handles the lawn afterward &mdash; several customers turned their whole yard over to them</span></li>
+        </ul>
+        <div class="hero-cta" style="margin-top:26px">
+          <a class="btn btn-primary" href="tel:+18632921329">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            Talk to Brandon about a tree
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PULL QUOTE ============ -->
+  <section class="divider" aria-label="Customer quote">
+    <div class="wrap">
+      <p class="kicker">Lakefront canopy job &middot; Google review</p>
+      <blockquote>&ldquo;<b>We can see our lake again</b> &hellip; the before and after pictures tell all.&rdquo;</blockquote>
+      <span class="who"><span class="st" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Silver Surfer &middot; Google review</span>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="quotes" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">What Polk County says</p>
+        <h2 id="reviews-h">4.8 stars across 93 Google reviews</h2>
+        <p>Real reviews from Shelton's Google Business Profile, printed word for word.</p>
+      </div>
+      <div class="grid">
+
+        <figure class="quote feature reveal">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Shelton's Team of Tree Cutting Specialist arrived on time (which is big for this area) and within hours completed the job with excellent results. Brandon is a very courteous professional and his team coordinated well to get the job accomplished within the agreed upon time frame. We can see our lake again, yea&hellip; the before and after pictures tell all. The crew cleaned up and removed debris that same day&hellip; Highly recommended. The recommendation is provided with high regards due to the timeliness and cooperative results. Don't be shy to tell Brandon what you want done, and don't worry because he'll get the job done. I have now turned over my entire yard landscaping to Shelton's Top Tier Tree Cutting and Lawn Service.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">S</span><span><b>Silver Surfer</b><span class="role">Google review &middot; tree cutting &amp; landscaping</span></span></figcaption>
+        </figure>
+
+        <figure class="quote reveal">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Service that is reliable and professional. It is such a pleasure to work with this team and I appreciate their dedication. This company is the best choice if you or your parents need a reliable service that will respect and support your family. Experts in their field who provide prompt service at an affordable price. A comparison of before and after photos.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">L</span><span><b>Lindsey R.</b><span class="role">Google review</span></span></figcaption>
+        </figure>
+
+        <figure class="quote reveal d1">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Brandon and his team just finished some landscaping in my front yard. They did a great job. I can't tell you how pleased I am. Brandon is courteous and responsive. He listened to what I wanted and he executed the plan quickly and efficiently. I wouldn't hesitate to recommend him to anyone else. Fantastic job!</blockquote>
+          <figcaption><span class="av" aria-hidden="true">P</span><span><b>Pam K.</b><span class="role">Google review &middot; front-yard landscaping</span></span></figcaption>
+        </figure>
+
+        <figure class="quote reveal d2">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>I highly recommend Shelton's for any of your lawn care. They do a fantastic job and they are easy to deal with. Love them! Thank you Brandon for all the hard work.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">L</span><span><b>Lisa S.</b><span class="role">Google review &middot; lawn care</span></span></figcaption>
+        </figure>
+
+        <figure class="quote reveal d3">
+          <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <blockquote>Very professional and very quick. Called Shelton and he was at my address with a quote within the hour. Him and his crew are very efficient.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">J</span><span><b>Jovany O.</b><span class="role">Google review &middot; same-day quote</span></span></figcaption>
+        </figure>
+
+      </div>
+      <p class="quotes-foot reveal"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated <strong>4.8 out of 5</strong> from <strong>93 Google reviews</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE AREA ============ -->
+  <section class="area" id="contact" aria-labelledby="area-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Service area</p>
+        <h2 id="area-h">Based in Lake Wales &mdash; the crew comes to you</h2>
+        <p>Shelton's is a mobile lawn and tree crew. There is no shop to visit: the trucks and trailers run out to the property, which is why the service area covers Lake Wales, Winter Haven and the towns around them.</p>
+      </div>
+      <div class="area-grid">
+        <div class="addr-card reveal">
+          <h3>Where they work</h3>
+          <p>Lake Wales, Winter Haven and the surrounding Polk County communities. If you are nearby and not on the list, call and ask &mdash; the crew travels.</p>
+          <p style="margin-top:14px;color:rgba(255,255,255,.72);font-size:.95rem">One crew handles the mowing, the landscaping and the tree work, so you are not chasing three different companies to get a yard finished.</p>
+          <div class="pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            <address>
+              <strong style="color:#fff;font-weight:600">Shelton's Lawn Care</strong><br>
+              Lake Wales, Florida<br>
+              <a href="tel:+18632921329">(863) 292-1329</a>
+            </address>
+          </div>
+          <div class="areas-served">
+            <span>Lake Wales</span><span>Winter Haven</span><span>Babson Park</span><span>Frostproof</span>
+            <span>Dundee</span><span>Lake Hamilton</span><span>Haines City</span><span>Bartow</span><span>Polk County</span>
+          </div>
+        </div>
+
+        <div class="info-card reveal d1">
+          <div class="avail-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            <div><b>Call or text anytime</b><small>Scheduling flexes around your yard and the crew's route</small></div>
+          </div>
+          <ul class="info-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+              <div><b>Phone</b><a href="tel:+18632921329">(863) 292-1329</a><br><span>Same number for calls and texts</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><b>Mobile crew</b><span>No walk-in shop &mdash; trucks and trailers come to the property</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c0-4 2.6-7.4 7-8.6-.4 4.9-3 8-7 8.6Z"/><path d="M12 16C8 15.4 5.4 12.3 5 7.4c4.4 1.2 7 4.6 7 8.6Z"/></svg>
+              <div><b>Lawn work and tree work</b><span>Mowing, landscaping, mulch and rock, palm trimming, tree cutting, haul-off</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6 6.6.6-5 4.4 1.5 6.4L12 16.5 6 19.4l1.5-6.4-5-4.4L9 8Z"/></svg>
+              <div><b>4.8 &#9733; on Google</b><span>93 reviews from Lake Wales and Polk County customers</span></div>
+            </li>
+          </ul>
+          <a class="btn btn-primary btn-lg" href="tel:+18632921329">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+            Call (863) 292-1329
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section class="cta-band" aria-labelledby="cta-h">
+    <div class="bg" aria-hidden="true"><img src="assets/cta-bg.jpg" alt=""></div>
+    <div class="wrap">
+      <h2 id="cta-h" class="reveal">Tell Brandon what you want done</h2>
+      <p class="reveal d1">Mowing, a bed rebuild, palms that need trimming or an oak that has to come down &mdash; one call gets a price and a crew that shows up when it said it would.</p>
+      <a class="cta-phone reveal d1" href="tel:+18632921329">(863) 292-1329</a>
+      <div class="cta-actions reveal d2">
+        <a class="btn btn-wheat btn-lg" href="tel:+18632921329">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/></svg>
+          Call Shelton's
+        </a>
+        <a class="btn btn-ghost btn-lg" href="sms:+18632921329">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          Text a photo of the job
+        </a>
+      </div>
+      <p class="free reveal d3">Lake Wales &middot; Winter Haven &middot; Polk County &mdash; call or text anytime</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Shelton's Lawn Care home">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c0-4 2.6-7.4 7-8.6-.4 4.9-3 8-7 8.6Z"/><path d="M12 16C8 15.4 5.4 12.3 5 7.4c4.4 1.2 7 4.6 7 8.6Z"/><path d="M4 21h16"/></svg>
+          </span>
+          <span class="bt"><b>Shelton's Lawn Care</b><span class="tag">Lake Wales, FL &middot; Lawn &amp; tree work</span></span>
+        </a>
+        <p class="desc">Lawn care, landscaping and tree cutting across Lake Wales, Winter Haven and Polk County. On time, cleaned up, debris hauled off.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Lawn care &amp; mowing</a></li>
+          <li><a href="#services">Landscaping &amp; plantings</a></li>
+          <li><a href="#services">Mulch, rock &amp; bed edging</a></li>
+          <li><a href="#trees">Tree cutting &amp; removal</a></li>
+          <li><a href="#services">Palm trimming</a></li>
+          <li><a href="#services">Cleanup &amp; debris haul-off</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18632921329">(863) 292-1329</a></li>
+          <li><a href="sms:+18632921329">Text a photo of the job</a></li>
+          <li>Serving Lake Wales,<br>Winter Haven &amp; Polk County</li>
+          <li>Call or text anytime</li>
+          <li><a href="#reviews">4.8 &#9733; &middot; 93 reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="yr">2026</span> Shelton's Lawn Care &middot; Lake Wales, FL &middot; Serving Polk County</span>
+      <span>Website by <a href="https://wilsoninnovations.net" target="_blank" rel="noopener">Wilson Innovations</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Enable JS-only reveal styling
+  document.documentElement.classList.add('js');
+
+  // Current year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal (respects prefers-reduced-motion) — pre-trigger so elements settle as they rise
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0, rootMargin:'0px 0px 12% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+
+    // momentum-scroll safety sweep — a fast flick can carry an element past the
+    // observer between delivery frames, so sweep anything at or above the fold.
+    function sweep(){
+      els.forEach(function(el){
+        if(el.classList.contains('in')) return;
+        var r = el.getBoundingClientRect();
+        if(r.top < window.innerHeight * 0.95){ el.classList.add('in'); io.unobserve(el); }
+      });
+    }
+    var t;
+    window.addEventListener('scroll', function(){
+      clearTimeout(t); t = setTimeout(sweep, 140);
+    }, {passive:true});
+    window.addEventListener('load', function(){ setTimeout(sweep, 260); });
+  })();
+</script>
+</body>
+</html>
